@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Live</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+</head>
+<body>
+    <div id="landing-page" class="container">
+        <h1>Welcome to Study Live</h1>
+        <p>Your personal AI-powered study assistant.</p>
+        <div class="g-signin2" data-onsuccess="onSignIn"></div>
+    </div>
+
+    <div id="profile-section" class="container" style="display:none;">
+        <h2>Create Your Profile</h2>
+        <form id="profile-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Enter a username" required>
+            <label for="bio">Bio:</label>
+            <textarea id="bio" name="bio" placeholder="Tell us a little about yourself"></textarea>
+            <button type="submit">Save Profile</button>
+        </form>
+    </div>
+
+    <div id="main-app" class="container" style="display:none;">
+        <header>
+            <h1>Study Live</h1>
+            <button id="theme-toggle">🌓</button>
+        </header>
+        <nav>
+            <button id="personal-btn" class="active">Personal</button>
+            <button id="invite-btn">Invite</button>
+        </nav>
+        <main>
+            <div id="personal-section-buttons">
+                <button id="pdf-btn">📚 PDF</button>
+                <button id="camera-btn" disabled>📷 Camera</button>
+                <button id="ai-chat-btn">💬 AI Chat</button>
+            </div>
+
+            <div id="pdf-view" style="display:none;">
+                <h2>My PDFs</h2>
+                <input type="file" id="pdf-upload" accept="application/pdf" style="margin-bottom: 1rem;">
+                <ul id="pdf-list"></ul>
+            </div>
+
+            <div id="ai-chat-view" style="display:none;">
+                <h2>AI Chatbot</h2>
+                <div id="chat-container">
+                    <div id="chat-box"></div>
+                    <div id="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Ask a question...">
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
